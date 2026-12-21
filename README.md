@@ -47,7 +47,6 @@ The VPN client communicates with the AppServer over HTTP. Suricata and the ML de
 
 - `screenshots/` — network topology, configurations and experimental results.
 - `configurations/` — sanitized switch and firewall configuration examples.
-- `scripts/` — Python monitoring, ML and policy enforcement components.
 
 ## Limitations
 
