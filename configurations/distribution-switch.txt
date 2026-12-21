@@ -1,0 +1,146 @@
+DIST-SW#sh run
+Building configuration...
+
+Current configuration : 4579 bytes
+!
+! Last configuration change at 20:46:48 CET Mon Dec 21 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+service compress-config
+!
+hostname DIST-SW
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+clock timezone CET 1 0
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 1,10,20,30,40,50,60 priority 28672
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ description BACKUP_TRUNK_TO_CORE_SW
+ switchport trunk allowed vlan 1,10,20,30,40,50,60
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+!
+interface GigabitEthernet0/1
+ negotiation auto
+!
+interface GigabitEthernet0/2
+ switchport access vlan 10
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet0/3
+ switchport access vlan 60
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet1/0
+ switchport access vlan 20
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet1/1
+ switchport access vlan 30
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet1/2
+ switchport access vlan 10
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet1/3
+ switchport access vlan 10
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet2/0
+ switchport access vlan 40
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet2/1
+ switchport access vlan 50
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet2/2
+ switchport access vlan 50
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet2/3
+ description TRUNK_TO_CORE_SW
+ switchport trunk allowed vlan 1,10,20,30,40,50,60
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+!
+interface GigabitEthernet3/0
+ description TRUNK_TO_ACCESS_USERS
+ switchport trunk allowed vlan 1,10,20,30,40,50,60
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+!
+interface GigabitEthernet3/1
+ description TRUNK_TO_ACCESS_SERVERS
+ switchport trunk allowed vlan 1,10,20,30,40,50,60
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+!
+interface GigabitEthernet3/2
+ description TRUNK_TO_ACCESS_INFRA
+ switchport trunk allowed vlan 1,10,20,30,40,50,60
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+!
+interface GigabitEthernet3/3
+ negotiation auto
+!
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+!
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
